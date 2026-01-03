@@ -2,7 +2,7 @@
 optimize surface pen to have better OSU experience  
 By 6C-C6  
 
-[[English]](#English)  [[中文]](中文)  
+[[English]](#English)  [[中文]](#中文)  
 
 ---
 
@@ -15,7 +15,10 @@ It will skip the smoothing step of the pen, and thus may reduce the latency by 3
 *All the tests were done on one Surface Pro 7+, with the unpatched driver name __TouchPenProcessor0C1A.dll__, may not work on other models*.  
 
 Comparation in OSU!, with 59Hz screen and 472Hz framerate.  
-![Result Video](img/PenDriverDemo_30.mp4)  
+![Result Video](https://github.com/user-attachments/assets/1d4f24d0-8729-497b-8270-f1c8c265fdbd)  
+
+
+
 
 version v2 may have no difference from v1, but v2 has been tested for tens of hours.  
 
@@ -47,7 +50,7 @@ If you're installing the unpatched one, you can skip step 2、3、6, or just use
 *我只在我的 Surface Pro 7+ 上做过测试，原始驱动是 __TouchPenProcessor0C1A.dll__，在其它型号的平板上可能不生效*。  
 
 打OSU用的，补丁之后体感延迟明显减小了。屏幕是59Hz的，刷新率472Hz  
-![效果演示](img/PenDriverDemo_30.mp4)  
+![效果演示](https://github.com/user-attachments/assets/1d4f24d0-8729-497b-8270-f1c8c265fdbd)
 
 补丁版本v1和v2实际效果应该没有区别，但我装v2打了几十小时，没有稳定性问题。  
 
