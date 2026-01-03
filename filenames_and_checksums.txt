@@ -1,0 +1,2 @@
+patch_v1: TouchPenProcessor1234.dll sha256: 86d349f971cede6ffbebaa8fd138cb65ff4ab7844b716cb35d4b687796673f8b
+patch_v2: TouchPenProcessor1235.dll sha256: c0cbbffc559023ac1b5f66cd3951602338036c5c2a2eb67d847dc5c96625d2d2
