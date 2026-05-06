@@ -25,15 +25,15 @@ version v2 may have no difference from v1, but v2 has been tested for tens of ho
 Steps to install/remove the patch:  
 **Be sure you have a keyboard or a mouse, and have basic understandings about computer and Windows!**.  
 
-1. Disable secure boot in BIOS (may not required, but I keept it off)  
+1. Disable secure boot in BIOS  
 2. Run ```bcdedit /set testsigning on``` in CMD or PowerShell as administrator  
 3. Restart  
 4. Uninstall old driver  
   a.1. Run ```Get-WindowsDriver -Online | where OriginalFileName -match "touchpen"``` in PowerShell as administrator  
   a.2. **OriginalFileName** should be **surfacetouchpenprocessorupdate.inf**, while **Driver** is **oemXX.inf**  
-  a.3. Run ```pnp-util /delete-driver oemXX.inf /uninstall``` in CMD or PowerShell as administrator  
+  a.3. Run ```pnputil /delete-driver oemXX.inf /uninstall``` in CMD or PowerShell as administrator  
   b. You can also use 3rd-party tools like Dirver Store Explorer  
-5. Run ```pnp-util /add-driver XXX/patched_vXX/SurfaceTouchPenProcessorUpdate.inf /install``` in CMD or PowerShell as administrator  
+5. Run ```pnputil /add-driver XXX/patched_vXX/SurfaceTouchPenProcessorUpdate.inf /install``` in CMD or PowerShell as administrator  
 \*It will show that the Signature is invalid. That's because I use the original catalog file on patched version, and that's also why some 3rd-party tools can't install it. If you worry about virus, you can run ```comp TouchPenProcessorXXXX.dll TouchPenProcessorYYYY.dll``` and varify that only a few differences between patched and original version.  
 6. Run ```bcdedit /set testsigning off```  
 7. Restart, and enable secure safe boot.  
@@ -56,15 +56,15 @@ If you're installing the unpatched one, you can skip step 2、3、6, or just use
 
 如何安装/卸载该补丁：  
 **在做以下事情前，请确保你有键盘或鼠标，以免触控失效的赛博灯泡。同时，你需要对电脑和Windows有基础的认知，这些认知不应来自生成式AI等不可信来源。**  
-1. 在BIOS中关闭secure boot安全启动（这可能是不需要的，但我在调试的时候一直没把它开回来）
+1. 在BIOS中关闭secure boot安全启动  
 2. 在CMD或PowerShell里以管理员身份运行```bcdedit /set testsigning on```  
 3. 重启电脑  
 4. 卸载老驱动  
   a.1. 在PowerShell里以管理员身份运行```Get-WindowsDriver -Online | where OriginalFileName -match "touchpen"```找到目标驱动  
   a.2. 目标驱动的 **OriginalFileName** 项应当是 **surfacetouchpenprocessorupdate.inf**，同时其 **Driver** 项是 **oemXX.inf**  
-  a.3. 在CMD或PowerShell里以管理员身份运行```pnp-util /delete-driver oemXX.inf /uninstall```以完全卸载该驱动  
+  a.3. 在CMD或PowerShell里以管理员身份运行```pnputil /delete-driver oemXX.inf /uninstall```以完全卸载该驱动  
   b. 你也可以用Dirver Store Explorer之类的第三方工具来卸载驱动  
-5. 在CMD或PowerShell里以管理员身份运行```pnp-util /add-driver XXX/patched_vXX/SurfaceTouchPenProcessorUpdate.inf /install```，其中“XXX/patched_vXX/”是补丁所在的文件夹  
+5. 在CMD或PowerShell里以管理员身份运行```pnputil /add-driver XXX/patched_vXX/SurfaceTouchPenProcessorUpdate.inf /install```，其中“XXX/patched_vXX/”是补丁所在的文件夹  
 \*运行指令后会弹出签名无效的警告。这是正常的，因为我直接把原驱动的签名复制过来了。这也是为什么一些第三方软件无法安装这个带补丁的驱动。如果你担心它可能包含病毒，你可以运行```comp TouchPenProcessorXXXX.dll TouchPenProcessorYYYY.dll```来对比有无补丁的驱动，它们只有几个字节的差异，这足以证明补丁不包含病毒。（如果你仍认为它可能是恶意程序，那就别用）  
 6. 运行```bcdedit /set testsigning on```（这个没开启的话OSU不能登账号传成绩）  
 7. 重启，开启secure boot安全启动。  
